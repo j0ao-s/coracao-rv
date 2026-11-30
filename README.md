@@ -54,11 +54,12 @@ e falha se houver erro no console. Screenshots ficam em `tests/screenshots/` (de
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório e envie este projeto.
-2. O GitHub Pages só publica a raiz ou a pasta `/docs` de um branch. Opção simples: renomeie `site/` para `docs/`
-   (e ajuste `tools/serve.mjs`/`tests/smoke.mjs`, que usam `site`) e, em *Settings → Pages*, escolha "Deploy from a branch", `main`, `/docs`.
-   Alternativa: Vercel ou Netlify apontando para `site/` (sem build).
-3. Acesse `https://<usuario>.github.io/<repo>/` no celular/Quest e toque em **Entrar em VR** (o botão só aparece quando o aparelho suporta WebXR).
+Já está configurado: a Action [.github/workflows/pages.yml](.github/workflows/pages.yml) publica a pasta `site/`
+a cada push no `main` que mexa em `site/` (ou manualmente em *Actions → Publicar no GitHub Pages → Run workflow*).
+Em *Settings → Pages*, a fonte deve estar como **GitHub Actions**.
+
+Endereço: **https://j0ao-s.github.io/coracao-rv/**. No celular ou no Quest, toque em **Entrar em VR**
+(o botão só aparece quando o aparelho suporta WebXR).
 
 ## Como usar em cada plataforma
 

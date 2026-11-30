@@ -1015,6 +1015,10 @@
           new THREE.MeshBasicMaterial({ color: '#000', side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false }));
         fader.renderOrder = 3000; fader.visible = false; sc.object3D.add(fader);
         headlamp = new THREE.PointLight(0xfff1dd, 0, 0, 0); sc.object3D.add(headlamp);
+        // O chão é só fundo: desenhado antes de tudo e sem profundidade, nunca cobre o modelo.
+        const chao = document.querySelector('#chao');
+        const setChao = () => { const m = chao.getObject3D('mesh'); if (m) { m.renderOrder = -10; m.material.depthWrite = false; } };
+        setChao(); chao.addEventListener('object3dset', setChao);
         Gaze.init(sc.object3D);
         setupPointer();
         placeModel();
